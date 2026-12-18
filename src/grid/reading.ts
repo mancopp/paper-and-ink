@@ -28,7 +28,7 @@ export class ReadingGrid {
 		private metrics: () => GridMetrics | null,
 	) {
 		// Use the element's window constructors for popout windows.
-		const win = scroller.win as Window & typeof globalThis;
+		const win = scroller.win as Window & { ResizeObserver: typeof ResizeObserver; MutationObserver: typeof MutationObserver };
 		this.resizeObserver = new win.ResizeObserver(() => this.sync());
 		this.mutationObserver = new win.MutationObserver((records) => {
 			if (records.some((r) => r.target === sizer || isTask(r.target))) this.sync();

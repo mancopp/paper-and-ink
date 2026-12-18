@@ -71,8 +71,8 @@ const PROBE_TEXT = 'Hg';
 
 // Measures baseline ratio using a zero-size inline image marker (independent of styles.css).
 export function measureBaselineRatio(parent: HTMLElement, fontFamily: string): number {
-	const probe = parent.createDiv({ text: PROBE_TEXT });
-	probe.setCssProps({ 'font-family': fontFamily });
+	const probe = parent.createDiv({ cls: 'pai-probe', text: PROBE_TEXT });
+	probe.setCssProps({ '--pai-probe-font': fontFamily });
 	const marker = probe.createEl('img', { attr: { width: 0, height: 0, alt: '' } });
 	const box = probe.getBoundingClientRect();
 	const baseline = marker.getBoundingClientRect().bottom - box.top;

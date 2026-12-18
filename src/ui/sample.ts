@@ -36,7 +36,7 @@ export class SamplePage extends Component {
 		private title: string,
 	) {
 		super();
-		this.el = parent.createDiv({ cls: 'pai-page pai-sample' });
+		this.el = parent.createDiv({ cls: 'pai-page pai-sample pai-edge-host' });
 		this.scroller = this.el.createDiv({ cls: 'markdown-preview-view markdown-rendered pai-reading' });
 		this.sizer = this.scroller.createDiv({ cls: 'markdown-preview-sizer markdown-preview-section' });
 	}

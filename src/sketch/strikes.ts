@@ -7,8 +7,7 @@ function wrapText(parent: HTMLElement): void {
 		while (run[0] && run[0].nodeType === Node.TEXT_NODE && !run[0].textContent?.trim()) run.shift();
 		const first = run[0];
 		if (first && run.some((n) => n.textContent?.trim())) {
-			const span = parent.doc.createElement('span');
-			span.className = 'pai-done';
+			const span = parent.createSpan({ cls: 'pai-done' });
 			first.before(span);
 			span.append(...run);
 		}

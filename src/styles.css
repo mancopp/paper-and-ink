@@ -39,6 +39,10 @@ body.theme-dark .pai-page:not([data-pai-mode]),
 	--pai-accent-hi: var(--pai-accent-hi-dark);
 }
 
+.pai-probe {
+	font-family: var(--pai-probe-font);
+}
+
 .pai-page {
 	--pai-hole: var(--background-secondary);
 }
@@ -192,14 +196,14 @@ body.theme-dark .pai-page:not([data-pai-mode]),
 }
 
 /* Edge shadow sits on an overlay so ::before doesn't cover it */
-.pai-page:has(> .pai-reading),
-.pai-page :has(> .pai-reading),
+.pai-page.pai-edge-host,
+.pai-page .pai-edge-host,
 .pai-page .pai-source > .cm-editor {
 	position: relative;
 }
 
-.pai-page:has(> .pai-reading)::after,
-.pai-page :has(> .pai-reading)::after,
+.pai-page.pai-edge-host::after,
+.pai-page .pai-edge-host::after,
 .pai-page .pai-source > .cm-editor::after {
 	content: "";
 	position: absolute;
@@ -315,9 +319,9 @@ body.theme-dark .pai-page:not([data-pai-mode]),
 	top: var(--pai-code-shift);
 }
 
-.pai-page .pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content > :not(.cm-line):not(.cm-gap),
-.pai-page .pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content > .cm-line > [contenteditable="false"] {
-	padding-bottom: var(--pai-pad, 0px) !important;
+.pai-page.pai-page .pai-source.pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content > :not(.cm-line):not(.cm-gap),
+.pai-page.pai-page .pai-source.pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content > .cm-line > [contenteditable="false"] {
+	padding-bottom: var(--pai-pad, 0px);
 }
 
 /* Reading view */
@@ -332,9 +336,9 @@ body.theme-dark .pai-page:not([data-pai-mode]),
 	display: flow-root;
 }
 
-.pai-page .pai-reading > .markdown-preview-sizer > [class^="el-"] {
+.pai-page.pai-page .pai-reading.pai-reading > .markdown-preview-sizer > [class^="el-"] {
 	margin: 0 0 calc(var(--pai-line) + min(0px, var(--pai-pad, 0px)));
-	padding-bottom: max(0px, var(--pai-pad, 0px)) !important;
+	padding-bottom: max(0px, var(--pai-pad, 0px));
 }
 
 .pai-page .pai-reading > .markdown-preview-sizer > [class^="el-"] > * {

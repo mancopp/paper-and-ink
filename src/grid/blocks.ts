@@ -43,7 +43,7 @@ export function pageHeight(content: HTMLElement, scroller: HTMLElement): number 
 
 // Watches elements injected above `content` (e.g. by other plugins) and sizer height changes.
 export function watchLayout(scroller: HTMLElement, content: HTMLElement, onChange: () => void): () => void {
-	const win = scroller.win as Window & typeof globalThis;
+	const win = scroller.win as Window & { ResizeObserver: typeof ResizeObserver; MutationObserver: typeof MutationObserver };
 	const resized = new win.ResizeObserver(onChange);
 	const changed = new win.MutationObserver(onChange);
 	const observeAbove = () => {

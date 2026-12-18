@@ -33,7 +33,7 @@ export class PopoverStyler {
 	};
 
 	watch(doc: Document): void {
-		const observer = new (doc.win as Window & typeof globalThis).MutationObserver((records) => {
+		const observer = new (doc.win as Window & { MutationObserver: typeof MutationObserver }).MutationObserver((records) => {
 			for (const record of records) {
 				for (const node of Array.from(record.addedNodes)) {
 					if (node.instanceOf(HTMLElement) && node.hasClass('hover-popover')) this.onAdded(node);
@@ -75,13 +75,14 @@ export class PopoverStyler {
 			scroller = el.querySelector<HTMLElement>('.markdown-embed-content > .markdown-preview-view');
 			if (!scroller) return false;
 			scroller.addClass('pai-reading');
+			scroller.parentElement?.addClass('pai-edge-host');
 			grid = ReadingGrid.attach(scroller, () => this.hooks.metrics());
 			return true;
 		};
 		// The note's content is rendered into the popover after it opens.
 		let waiting: MutationObserver | null = null;
 		if (!attach()) {
-			waiting = new (el.win as Window & typeof globalThis).MutationObserver(() => {
+			waiting = new (el.win as Window & { MutationObserver: typeof MutationObserver }).MutationObserver(() => {
 				if (attach()) waiting?.disconnect();
 			});
 			waiting.observe(el, { childList: true, subtree: true });
@@ -90,6 +91,7 @@ export class PopoverStyler {
 			waiting?.disconnect();
 			grid?.destroy();
 			scroller?.removeClass('pai-reading');
+			scroller?.parentElement?.removeClass('pai-edge-host');
 			this.hooks.unpaint(el);
 		});
 	}

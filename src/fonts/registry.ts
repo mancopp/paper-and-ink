@@ -15,7 +15,7 @@ export class FontRegistry {
 		let faces = this.faces.get(doc);
 		if (faces) return faces;
 		// FontFace objects belong to the window that created them.
-		const Face = (doc.win as Window & typeof globalThis).FontFace;
+		const Face = (doc.win as Window & { FontFace: typeof FontFace }).FontFace;
 		faces = FONT_FILES.map(
 			(f) => new Face(FAMILY, f.data.buffer.slice(f.data.byteOffset, f.data.byteOffset + f.data.byteLength), { weight: f.weight, unicodeRange: f.unicodeRange }),
 		);

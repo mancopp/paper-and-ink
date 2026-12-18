@@ -1,6 +1,6 @@
 {
 	"name": "paper-and-ink",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "Make selected Obsidian notes look handwritten on real paper.",
 	"private": true,
 	"type": "module",

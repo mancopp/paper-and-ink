@@ -1,7 +1,7 @@
 {
 	"id": "paper-and-ink",
 	"name": "Paper and Ink",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"minAppVersion": "1.8.0",
 	"description": "Make selected notes look handwritten on real paper, in any color scheme.",
 	"author": "mancopp",

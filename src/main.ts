@@ -213,6 +213,7 @@ export default class PaperAndInkPlugin extends Plugin {
 		const { source, reading } = this.parts(view);
 		source?.addClass('pai-source');
 		reading?.addClass('pai-reading');
+		reading?.parentElement?.addClass('pai-edge-host');
 		const grid = reading && !this.readingGrids.has(view) && ReadingGrid.attach(reading, () => this.computed?.grid ?? null);
 		if (grid) this.readingGrids.set(view, grid);
 		this.resync(view);
@@ -224,6 +225,7 @@ export default class PaperAndInkPlugin extends Plugin {
 		const { source, reading } = this.parts(view);
 		source?.removeClass('pai-source');
 		reading?.removeClass('pai-reading');
+		reading?.parentElement?.removeClass('pai-edge-host');
 		this.readingGrids.get(view)?.destroy();
 		this.readingGrids.delete(view);
 		this.scheduleEditor(view);
