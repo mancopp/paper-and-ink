@@ -10,12 +10,11 @@ Works on desktop and mobile (requires Obsidian 1.8.0+).
 
 ## Installation
 
-### Using BRAT (recommended for beta releases)
+### From Obsidian Community plugins (recommended)
 
-1. Install and enable the [BRAT](https://github.com/TfTHacker/obsidian42-brat) plugin.
-2. Open **Settings → BRAT → Add Beta plugin**.
-3. Enter `mancopp/paper-and-ink` and click **Add Plugin**.
-4. Enable **Paper and Ink** in **Settings → Community plugins**.
+1. Open **Settings → Community plugins** and click **Browse**.
+2. Search for **Paper and Ink** (or open its [Community Directory page](https://community.obsidian.md/plugins/paper-and-ink)).
+3. Click **Install**, then **Enable**.
 
 ### Manual installation
 
