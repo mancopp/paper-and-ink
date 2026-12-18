@@ -23,7 +23,7 @@ export class WelcomeModal extends Modal {
 		this.plugin.attachFonts(this.modalEl.doc);
 		this.titleEl.setText('Make your daily notes look handwritten?');
 		this.contentEl.createEl('p', {
-			text: 'Paper & Ink shows your daily notes on paper, in a handwriting font, while the rest of Obsidian stays as it is. You can add rules for other notes in settings.',
+			text: 'Paper and Ink shows your daily notes on paper, in a handwriting font, while the rest of Obsidian stays as it is. You can add rules for other notes in settings.',
 		});
 		const sample = new SamplePage(this.contentEl, this.app, 'Today');
 		sample.load();

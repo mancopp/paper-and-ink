@@ -1,12 +1,12 @@
-# Paper & Ink
+# Paper and Ink
 
 An Obsidian plugin that makes selected notes look handwritten on real paper, in any color scheme, while leaving the rest of your vault and theme untouched.
 
 Works on desktop and mobile (requires Obsidian 1.8.0+).
 
-![Paper & Ink in light mode on cream dotted paper with circle checkboxes, highlights, links, callouts, and tables](docs/screenshots/light-dotted.png)
+![Paper and Ink in light mode on cream dotted paper with circle checkboxes, highlights, links, callouts, and tables](docs/screenshots/light-dotted.png)
 
-![Paper & Ink in dark mode on ruled paper with square checkboxes, callouts, and code blocks](docs/screenshots/dark-ruled.png)
+![Paper and Ink in dark mode on ruled paper with square checkboxes, callouts, and code blocks](docs/screenshots/dark-ruled.png)
 
 ## Installation
 
@@ -15,19 +15,19 @@ Works on desktop and mobile (requires Obsidian 1.8.0+).
 1. Install and enable the [BRAT](https://github.com/TfTHacker/obsidian42-brat) plugin.
 2. Open **Settings → BRAT → Add Beta plugin**.
 3. Enter `mancopp/paper-and-ink` and click **Add Plugin**.
-4. Enable **Paper & Ink** in **Settings → Community plugins**.
+4. Enable **Paper and Ink** in **Settings → Community plugins**.
 
 ### Manual installation
 
 1. Download `main.js`, `manifest.json`, and `styles.css` from the latest [GitHub Release](https://github.com/mancopp/paper-and-ink/releases).
 2. Create the folder `<your-vault>/.obsidian/plugins/paper-and-ink/` and copy those three files into it.
-3. Reload Obsidian and enable **Paper & Ink** in **Settings → Community plugins**.
+3. Reload Obsidian and enable **Paper and Ink** in **Settings → Community plugins**.
 
 ## Usage & settings
 
 On first launch, an opt-in welcome prompt asks if you want to style your daily notes; nothing changes until you confirm or add a rule yourself.
 
-Open **Settings → Paper & Ink** to configure:
+Open **Settings → Paper and Ink** to configure:
 
 - **Rules:** choose which notes get the paper look (each rule shows whether it matches the currently open note).
 - **Look:** click **Customize** to adjust paper color, lines, text size, text thickness, pen thickness, checkbox shape, and hand-drawn touches next to a live preview.
@@ -80,7 +80,7 @@ Paper with a black fineliner in Playpen Sans (bundled with Latin, Latin Extended
 
 ## Credits & licenses
 
-- **Paper & Ink:** [MIT License](LICENSE).
+- **Paper and Ink:** [MIT License](LICENSE).
 - **Playpen Sans:** Copyright 2023 The Playpen Sans Project Authors ([TypeTogether/Playpen-Sans](https://github.com/TypeTogether/Playpen-Sans)), licensed under the [SIL Open Font License 1.1](fonts/LICENSES/playpen-sans-OFL.txt). Bundled in `main.js` (weights 200-800; Latin, Latin Extended, and Cyrillic subsets).
 - **roughjs:** Copyright (c) 2019 Preet Shihn ([rough-stuff/rough](https://github.com/rough-stuff/rough)), licensed under the MIT License.
 - Hand-drawn stroke weights and roughness are inspired by [Excalidraw](https://github.com/excalidraw/excalidraw).
