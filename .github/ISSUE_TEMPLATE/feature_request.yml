@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement or new option for Paper & Ink
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What would you like to see?
+      description: Describe the feature or improvement clearly.
+    validations:
+      required: true
+
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Why would this help?
+      description: Share how you use Paper & Ink and what problem this solves.

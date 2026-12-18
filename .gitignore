@@ -1,0 +1,14 @@
+node_modules/
+dist/
+main.js
+*.map
+data.json
+.DS_Store
+.vscode/
+.idea/
+
+# Test vault: plugin builds and per-machine Obsidian state
+dev-vault/.obsidian/plugins/
+dev-vault/.obsidian/workspace*.json
+dev-vault/.obsidian/graph.json
+dev-vault/.trash/

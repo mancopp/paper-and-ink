@@ -1,0 +1,81 @@
+name: Bug report
+description: Report a layout glitch, theme/plugin conflict, or other bug
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting a bug! Please fill in the details below so it can be reproduced quickly.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a note matching a Paper & Ink rule
+        2. Switch to Live Preview / Reading view
+        3. ...
+    validations:
+      required: true
+
+  - type: input
+    id: plugin_version
+    attributes:
+      label: Paper & Ink version
+      placeholder: 0.1.0
+    validations:
+      required: true
+
+  - type: input
+    id: obsidian_version
+    attributes:
+      label: Obsidian version
+      placeholder: e.g. 1.8.0 (Settings -> About)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Desktop (macOS)
+        - Desktop (Windows)
+        - Desktop (Linux)
+        - Mobile (iOS / iPadOS)
+        - Mobile (Android)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: view
+    attributes:
+      label: View
+      options:
+        - Live Preview (editing view)
+        - Reading view
+        - Both views
+        - Settings / Look modal
+        - Hover preview / Popout window
+    validations:
+      required: true
+
+  - type: input
+    id: theme_plugins
+    attributes:
+      label: Active theme & relevant plugins
+      description: Especially themes or plugins that style notes, checkboxes, callouts, or queries.
+      placeholder: e.g. Default theme (dark), Minimal, Tasks, Dataview
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or console errors
+      description: Drag and drop screenshots here, or paste any errors from Developer Tools (Ctrl/Cmd+Shift+I -> Console).

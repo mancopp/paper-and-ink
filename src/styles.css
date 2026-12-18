@@ -1,0 +1,754 @@
+/*
+ * Paper & Ink styles. Scoped to .pai-page (.pai-source for editor, .pai-reading for reading view).
+ * CSS variables are computed in src/styles/compute.ts.
+ */
+
+body.theme-light .pai-page:not([data-pai-mode]),
+.pai-page[data-pai-mode="light"] {
+	--pai-paper: var(--pai-paper-light);
+	--pai-rule: var(--pai-rule-light);
+	--pai-margin: var(--pai-margin-light);
+	--pai-ink: var(--pai-ink-light);
+	--pai-heading-ink: var(--pai-heading-ink-light);
+	--pai-texture: var(--pai-texture-light);
+	--pai-edge: var(--pai-edge-light);
+	--pai-highlight: var(--pai-highlight-light);
+	--pai-strike: var(--pai-strike-light);
+	--pai-link: var(--pai-link-light);
+	--pai-link-line: var(--pai-link-line-light);
+	--pai-link-arrow: var(--pai-link-arrow-light);
+	--pai-accent-lo: var(--pai-accent-lo-light);
+	--pai-accent-hi: var(--pai-accent-hi-light);
+}
+
+body.theme-dark .pai-page:not([data-pai-mode]),
+.pai-page[data-pai-mode="dark"] {
+	--pai-paper: var(--pai-paper-dark);
+	--pai-rule: var(--pai-rule-dark);
+	--pai-margin: var(--pai-margin-dark);
+	--pai-ink: var(--pai-ink-dark);
+	--pai-heading-ink: var(--pai-heading-ink-dark);
+	--pai-texture: var(--pai-texture-dark);
+	--pai-edge: var(--pai-edge-dark);
+	--pai-highlight: var(--pai-highlight-dark);
+	--pai-strike: var(--pai-strike-dark);
+	--pai-link: var(--pai-link-dark);
+	--pai-link-line: var(--pai-link-line-dark);
+	--pai-link-arrow: var(--pai-link-arrow-dark);
+	--pai-accent-lo: var(--pai-accent-lo-dark);
+	--pai-accent-hi: var(--pai-accent-hi-dark);
+}
+
+.pai-page {
+	--pai-hole: var(--background-secondary);
+}
+
+.pai-page .pai-source,
+.pai-page .pai-reading {
+	--font-text: var(--pai-font);
+	/* Minimal theme overrides editor font via --font-editor */
+	--font-editor: var(--pai-font);
+	/* Hover previews and Hover Editor size text via --popover-font-size */
+	--popover-font-size: var(--pai-size);
+	/* Re-declare derived weights so they follow --pai-weight instead of the window root */
+	--font-weight: var(--pai-weight);
+	--bold-modifier: 200;
+	--bold-weight: calc(var(--font-weight) + var(--bold-modifier));
+	--link-weight: var(--font-weight);
+	--table-header-weight: var(--bold-weight);
+	--callout-title-weight: var(--pai-heading-weight);
+	--text-normal: var(--pai-ink);
+	/* Override theme caret/selection so they stay visible when paper polarity differs from theme */
+	--caret-color: var(--pai-ink);
+	--text-selection: color-mix(in srgb, var(--pai-ink) 20%, transparent);
+	--background-primary: var(--pai-paper);
+	--inline-title-font: var(--pai-font);
+	--inline-title-color: var(--pai-heading-ink);
+	--inline-title-weight: var(--pai-heading-weight);
+	--h1-font: var(--pai-font);
+	--h2-font: var(--pai-font);
+	--h3-font: var(--pai-font);
+	--h4-font: var(--pai-font);
+	--h5-font: var(--pai-font);
+	--h6-font: var(--pai-font);
+	--h1-size: var(--pai-h1-size);
+	--h2-size: var(--pai-h2-size);
+	--h3-size: var(--pai-h3-size);
+	--h4-size: var(--pai-h4-size);
+	--h5-size: var(--pai-h5-size);
+	--h6-size: var(--pai-h6-size);
+	--h1-color: var(--pai-heading-ink);
+	--h2-color: var(--pai-heading-ink);
+	--h3-color: var(--pai-heading-ink);
+	--h4-color: var(--pai-heading-ink);
+	--h5-color: var(--pai-heading-ink);
+	--h6-color: var(--pai-heading-ink);
+	--h1-weight: var(--pai-heading-weight);
+	--h2-weight: var(--pai-heading-weight);
+	--h3-weight: var(--pai-heading-weight);
+	--h4-weight: var(--pai-heading-weight);
+	--h5-weight: var(--pai-heading-weight);
+	--h6-weight: var(--pai-heading-weight);
+	--bold-color: var(--pai-heading-ink);
+	--italic-color: var(--pai-heading-ink);
+	--text-muted: color-mix(in srgb, var(--pai-ink) 72%, transparent);
+	--text-faint: color-mix(in srgb, var(--pai-ink) 50%, transparent);
+	--metadata-label-text-color: var(--text-muted);
+	--metadata-input-text-color: var(--pai-ink);
+	--checkbox-border-color: var(--pai-ink);
+	--checkbox-border-color-hover: var(--pai-ink);
+	--list-marker-color: var(--pai-ink);
+	--list-marker-color-hover: var(--pai-ink);
+	--checklist-done-color: var(--pai-ink);
+	--list-spacing: 0;
+	--p-spacing: var(--pai-line);
+	--font-text-size: var(--pai-size);
+	--font-preferred-size: var(--pai-size);
+	--checkbox-size: min(calc(var(--pai-size) * var(--pai-checkbox-scale, 1)), calc(var(--pai-line) - 2px));
+	--table-text-size: var(--pai-size);
+	--table-header-size: var(--pai-size);
+	--code-background: color-mix(in srgb, var(--pai-ink) 7%, transparent);
+	--code-normal: var(--pai-ink);
+	--code-comment: var(--text-faint);
+	--code-punctuation: var(--text-muted);
+}
+
+/* Capture theme syntax colors at .pai-page before overriding inside views */
+.pai-page {
+	--pai-theme-code-function: var(--code-function);
+	--pai-theme-code-important: var(--code-important);
+	--pai-theme-code-keyword: var(--code-keyword);
+	--pai-theme-code-operator: var(--code-operator);
+	--pai-theme-code-property: var(--code-property);
+	--pai-theme-code-string: var(--code-string);
+	--pai-theme-code-tag: var(--code-tag);
+	--pai-theme-code-value: var(--code-value);
+}
+
+/* Clamp syntax highlight lightness to stay readable on paper */
+@supports (color: oklch(from red l c h)) {
+	.pai-page .pai-source,
+	.pai-page .pai-reading {
+		--code-function: oklch(from var(--pai-theme-code-function) clamp(var(--pai-accent-lo), l, var(--pai-accent-hi)) min(c, var(--pai-accent-chroma)) h);
+		--code-important: oklch(from var(--pai-theme-code-important) clamp(var(--pai-accent-lo), l, var(--pai-accent-hi)) min(c, var(--pai-accent-chroma)) h);
+		--code-keyword: oklch(from var(--pai-theme-code-keyword) clamp(var(--pai-accent-lo), l, var(--pai-accent-hi)) min(c, var(--pai-accent-chroma)) h);
+		--code-operator: oklch(from var(--pai-theme-code-operator) clamp(var(--pai-accent-lo), l, var(--pai-accent-hi)) min(c, var(--pai-accent-chroma)) h);
+		--code-property: oklch(from var(--pai-theme-code-property) clamp(var(--pai-accent-lo), l, var(--pai-accent-hi)) min(c, var(--pai-accent-chroma)) h);
+		--code-string: oklch(from var(--pai-theme-code-string) clamp(var(--pai-accent-lo), l, var(--pai-accent-hi)) min(c, var(--pai-accent-chroma)) h);
+		--code-tag: oklch(from var(--pai-theme-code-tag) clamp(var(--pai-accent-lo), l, var(--pai-accent-hi)) min(c, var(--pai-accent-chroma)) h);
+		--code-value: oklch(from var(--pai-theme-code-value) clamp(var(--pai-accent-lo), l, var(--pai-accent-hi)) min(c, var(--pai-accent-chroma)) h);
+	}
+}
+
+/* Paper background lives on ::before inside the scroller (background-attachment: local lags on iOS). */
+.pai-page .pai-source > .cm-editor > .cm-scroller,
+.pai-page .pai-reading {
+	color: var(--pai-ink);
+	font-family: var(--pai-font);
+	font-size: var(--pai-size);
+	font-weight: var(--pai-weight);
+	line-height: var(--pai-line);
+	background-color: var(--pai-paper);
+	isolation: isolate;
+}
+
+.pai-page .pai-source > .cm-editor > .cm-scroller::before,
+.pai-page .pai-reading::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: var(--pai-page-h, 0px);
+	min-height: 100%;
+	/* Keep below CodeMirror selection layers (-1 and lower) */
+	z-index: -10;
+	pointer-events: none;
+	background-image:
+		var(--pai-holes),
+		var(--pai-texture),
+		var(--pai-header-line),
+		var(--pai-margin-image),
+		linear-gradient(var(--pai-paper), var(--pai-paper)),
+		var(--pai-hpattern),
+		var(--pai-vpattern);
+	background-size:
+		44px calc(var(--pai-line) * 8),
+		240px 240px,
+		100% 5px,
+		var(--pai-margin-width) 100%,
+		100% var(--pai-header-h, 0px),
+		var(--pai-hpattern-size),
+		var(--pai-line) var(--pai-line);
+	background-position:
+		0 0,
+		0 0,
+		0 calc(var(--pai-header-h, 0px) - 8px),
+		calc(var(--pai-col-x, 0px) - var(--pai-margin-gap, 22px)) 0,
+		0 0,
+		var(--pai-col-x, 0px) var(--pai-rule-y, 0px),
+		var(--pai-col-x, 0px) 0;
+	background-repeat: repeat-y, repeat, no-repeat, repeat-y, no-repeat, repeat, repeat;
+}
+
+/* Edge shadow sits on an overlay so ::before doesn't cover it */
+.pai-page:has(> .pai-reading),
+.pai-page :has(> .pai-reading),
+.pai-page .pai-source > .cm-editor {
+	position: relative;
+}
+
+.pai-page:has(> .pai-reading)::after,
+.pai-page :has(> .pai-reading)::after,
+.pai-page .pai-source > .cm-editor::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	box-shadow: var(--pai-edge);
+	pointer-events: none;
+}
+
+.pai-page .pai-source > .cm-editor > .cm-scroller {
+	--pai-margin-gap: 30px;
+}
+
+.pai-page :is(.pai-source, .pai-reading) .metadata-container {
+	--font-ui-smaller: calc(var(--pai-size) * 0.8);
+	--font-ui-small: calc(var(--pai-size) * 0.875);
+	--font-ui-medium: var(--pai-size);
+	--metadata-input-height: calc(var(--pai-size) * 1.75);
+	--input-height: var(--metadata-input-height);
+	--font-weight: var(--font-normal);
+	--link-weight: var(--font-normal);
+	font-size: var(--pai-size);
+	font-weight: var(--font-normal);
+	line-height: var(--line-height-normal);
+}
+
+.pai-page .pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content,
+.pai-page .pai-reading > .markdown-preview-sizer > [class^="el-"] {
+	text-shadow: var(--pai-text-shadow);
+}
+
+.pai-page .HyperMD-header-1,
+.pai-page h1 {
+	--pai-h-size: var(--pai-h1-size);
+	--pai-h-lh: var(--pai-h1-lh);
+	--pai-h-shift: var(--pai-h1-shift);
+	--pai-h-under: var(--pai-h1-under);
+}
+
+.pai-page .HyperMD-header-2,
+.pai-page h2 {
+	--pai-h-size: var(--pai-h2-size);
+	--pai-h-lh: var(--pai-h2-lh);
+	--pai-h-shift: var(--pai-h2-shift);
+	--pai-h-under: var(--pai-h2-under);
+}
+
+.pai-page .HyperMD-header-3,
+.pai-page h3 {
+	--pai-h-size: var(--pai-h3-size);
+	--pai-h-lh: var(--pai-h3-lh);
+	--pai-h-shift: var(--pai-h3-shift);
+	--pai-h-under: var(--pai-h3-under);
+}
+
+.pai-page .HyperMD-header-4,
+.pai-page h4 {
+	--pai-h-size: var(--pai-h4-size);
+	--pai-h-lh: var(--pai-h4-lh);
+	--pai-h-shift: var(--pai-h4-shift);
+	--pai-h-under: var(--pai-h4-under);
+}
+
+.pai-page .HyperMD-header-5,
+.pai-page h5 {
+	--pai-h-size: var(--pai-h5-size);
+	--pai-h-lh: var(--pai-h5-lh);
+	--pai-h-shift: var(--pai-h5-shift);
+	--pai-h-under: var(--pai-h5-under);
+}
+
+.pai-page .HyperMD-header-6,
+.pai-page h6 {
+	--pai-h-size: var(--pai-h6-size);
+	--pai-h-lh: var(--pai-h6-lh);
+	--pai-h-shift: var(--pai-h6-shift);
+	--pai-h-under: var(--pai-h6-under);
+}
+
+/* Editing view */
+
+/* Strip vertical borders/margins themes add (e.g. Border's blockquote borders) to keep line heights exact */
+.pai-page .pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content > .cm-line {
+	line-height: var(--pai-line);
+	padding-top: 0;
+	padding-bottom: 0;
+	border-top-width: 0;
+	border-bottom-width: 0;
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.pai-page .pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content > .cm-line span {
+	line-height: 1;
+}
+
+.pai-page .pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content > .cm-line.HyperMD-header {
+	font-size: var(--pai-h-size);
+	line-height: var(--pai-h-lh);
+}
+
+.pai-page .pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content > .cm-line.HyperMD-header > span {
+	position: relative;
+	top: var(--pai-h-shift);
+}
+
+.pai-page .pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content > .cm-line.HyperMD-codeblock {
+	font-family: var(--font-monospace);
+	font-size: var(--pai-code-size);
+}
+
+.pai-page .pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content > .cm-line.HyperMD-codeblock > span {
+	position: relative;
+	top: var(--pai-code-shift);
+}
+
+.pai-page .pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content > :not(.cm-line):not(.cm-gap),
+.pai-page .pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content > .cm-line > [contenteditable="false"] {
+	padding-bottom: var(--pai-pad, 0px) !important;
+}
+
+/* Reading view */
+
+/* Override Hover Editor's more specific popover font-size rule */
+.popover.hover-editor .pai-page .pai-reading {
+	font-size: var(--pai-size);
+}
+
+/* Contain bottom margin so sizer height includes the last block */
+.pai-page .pai-reading > .markdown-preview-sizer {
+	display: flow-root;
+}
+
+.pai-page .pai-reading > .markdown-preview-sizer > [class^="el-"] {
+	margin: 0 0 calc(var(--pai-line) + min(0px, var(--pai-pad, 0px)));
+	padding-bottom: max(0px, var(--pai-pad, 0px)) !important;
+}
+
+.pai-page .pai-reading > .markdown-preview-sizer > [class^="el-"] > * {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.pai-page .pai-reading > .markdown-preview-sizer :is(p, li, blockquote, ul, ol) {
+	line-height: var(--pai-line);
+}
+
+.pai-page .pai-reading > .markdown-preview-sizer :is(ul, ol, li) {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+.pai-page .pai-reading > .markdown-preview-sizer blockquote {
+	padding-top: 0;
+	padding-bottom: 0;
+}
+
+.pai-page .pai-reading > .markdown-preview-sizer :is(p, li, blockquote, h1, h2, h3, h4, h5, h6) :is(code, kbd, sup, sub, small, mark, .tag) {
+	line-height: 1;
+}
+
+.pai-page .pai-reading > .markdown-preview-sizer :is(h1, h2, h3, h4, h5, h6) {
+	font-size: var(--pai-h-size);
+	line-height: var(--pai-h-lh);
+	position: relative;
+	top: var(--pai-h-shift);
+}
+
+.pai-page .pai-reading > .markdown-preview-sizer pre {
+	font-size: var(--pai-code-size);
+	line-height: var(--pai-line);
+	padding-top: 0;
+	padding-bottom: 0;
+}
+
+.pai-page .pai-reading > .markdown-preview-sizer pre > code {
+	position: relative;
+	top: var(--pai-code-shift);
+	font-size: inherit;
+	line-height: inherit;
+}
+
+.pai-page .pai-reading > .markdown-preview-sizer hr {
+	margin: 0;
+	position: relative;
+	top: calc(var(--pai-line) / 2);
+}
+
+/* Callouts */
+
+:is(
+		.pai-page .pai-reading > .markdown-preview-sizer,
+		.pai-page .pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content > .cm-embed-block
+	)
+	.callout {
+	margin: 0;
+	padding-top: 0;
+	padding-bottom: calc(var(--pai-line) / 3);
+	line-height: var(--pai-line);
+}
+
+:is(
+		.pai-page .pai-reading > .markdown-preview-sizer,
+		.pai-page .pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content > .cm-embed-block
+	)
+	.callout-title {
+	padding: 0;
+	font-size: inherit;
+	line-height: var(--pai-line);
+}
+
+:is(
+		.pai-page .pai-reading > .markdown-preview-sizer,
+		.pai-page .pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content > .cm-embed-block
+	)
+	.callout-title-inner {
+	font-weight: var(--pai-heading-weight);
+}
+
+/* Clamp theme callout title color lightness to stay readable on paper */
+.pai-page :is(.pai-source, .pai-reading) .callout {
+	--pai-callout-text: oklch(from var(--callout-color) clamp(var(--pai-accent-lo), l, var(--pai-accent-hi)) min(c, var(--pai-accent-chroma)) h);
+}
+
+.pai-page :is(.pai-source, .pai-reading) .callout-title {
+	--callout-title-color: var(--pai-callout-text);
+	color: var(--pai-callout-text);
+}
+
+.pai-page :is(.pai-source, .pai-reading) .callout-icon .svg-icon {
+	color: var(--pai-callout-text);
+}
+
+:is(
+		.pai-page .pai-reading > .markdown-preview-sizer,
+		.pai-page .pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content > .cm-embed-block
+	)
+	.callout-content {
+	padding-top: 0;
+	padding-bottom: 0;
+}
+
+:is(
+		.pai-page .pai-reading > .markdown-preview-sizer,
+		.pai-page .pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content > .cm-embed-block
+	)
+	.callout-content
+	> * {
+	margin-top: 0;
+	margin-bottom: 0;
+	line-height: var(--pai-line);
+}
+
+:is(
+		.pai-page .pai-reading > .markdown-preview-sizer,
+		.pai-page .pai-source > .cm-editor > .cm-scroller > .cm-sizer > .cm-contentContainer > .cm-content > .cm-embed-block
+	)
+	.callout-content
+	> * + * {
+	margin-top: var(--pai-line);
+}
+
+/* Hand-drawn touches */
+
+/* Center checkboxes vertically without increasing line height */
+.pai-page .pai-reading input.task-list-item-checkbox,
+.pai-page .pai-source.mod-cm6 .task-list-label input.task-list-item-checkbox,
+.pai-page .pai-source.mod-cm6 .cm-embed-block input.task-list-item-checkbox {
+	top: 0;
+	vertical-align: middle;
+	margin-block: calc(var(--checkbox-size) / -2);
+}
+
+.pai-page[data-pai-touches~="checkboxes"] :is(.pai-source, .pai-reading) input.task-list-item-checkbox {
+	appearance: none;
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	background-color: var(--pai-ink);
+	mask: var(--pai-box-1) center / contain no-repeat;
+}
+
+.pai-page[data-pai-touches~="checkboxes"] :is(.pai-source, .pai-reading) input.task-list-item-checkbox:checked {
+	mask-image: var(--pai-box-checked-1);
+}
+
+.pai-page[data-pai-touches~="checkboxes"] :is(.pai-source, .pai-reading) input.task-list-item-checkbox:checked::after {
+	display: none;
+}
+
+.pai-page[data-pai-touches~="checkboxes"] :is(.pai-source .cm-line:nth-child(3n + 2), .pai-reading li:nth-child(3n + 2) > *) input.task-list-item-checkbox,
+.pai-page[data-pai-touches~="checkboxes"] .pai-reading li:nth-child(3n + 2) > input.task-list-item-checkbox {
+	mask-image: var(--pai-box-2);
+}
+
+.pai-page[data-pai-touches~="checkboxes"] :is(.pai-source .cm-line:nth-child(3n + 2), .pai-reading li:nth-child(3n + 2) > *) input.task-list-item-checkbox:checked,
+.pai-page[data-pai-touches~="checkboxes"] .pai-reading li:nth-child(3n + 2) > input.task-list-item-checkbox:checked {
+	mask-image: var(--pai-box-checked-2);
+}
+
+.pai-page[data-pai-touches~="checkboxes"] :is(.pai-source .cm-line:nth-child(3n), .pai-reading li:nth-child(3n) > *) input.task-list-item-checkbox,
+.pai-page[data-pai-touches~="checkboxes"] .pai-reading li:nth-child(3n) > input.task-list-item-checkbox {
+	mask-image: var(--pai-box-3);
+}
+
+.pai-page[data-pai-touches~="checkboxes"] :is(.pai-source .cm-line:nth-child(3n), .pai-reading li:nth-child(3n) > *) input.task-list-item-checkbox:checked,
+.pai-page[data-pai-touches~="checkboxes"] .pai-reading li:nth-child(3n) > input.task-list-item-checkbox:checked {
+	mask-image: var(--pai-box-checked-3);
+}
+
+.pai-page[data-pai-touches~="highlights"] :is(.pai-reading mark, .pai-source .cm-highlight) {
+	padding: 0 2px;
+	border-radius: 0;
+	color: inherit;
+	background: var(--pai-highlight) 0 0 / 100% 100% no-repeat;
+	box-decoration-break: clone;
+}
+
+.pai-page[data-pai-touches~="strikes"] :is(.pai-source, .pai-reading) {
+	--checklist-done-decoration: none;
+}
+
+.pai-page[data-pai-touches~="strikes"] :is(.pai-reading :is(del, s, .pai-done), .pai-source .cm-strikethrough),
+.pai-page[data-pai-touches~="strikes"] .pai-source .HyperMD-task-line[data-task]:not([data-task=" "]) > [class*="cm-list-"] {
+	margin-inline: -0.15em;
+	padding-inline: 0.15em;
+	text-decoration: none;
+	background: var(--pai-strike) 0 60% / 60em 1em no-repeat;
+	box-decoration-break: clone;
+}
+
+.pai-page[data-pai-touches~="strikes"] .pai-source .HyperMD-task-line[data-task]:not([data-task=" "]) > .task-list-label + [class*="cm-list-"],
+.pai-page[data-pai-touches~="strikes"] .pai-source .HyperMD-task-line[data-task]:not([data-task=" "]) > .task-list-label + .cm-widgetBuffer + [class*="cm-list-"] {
+	background-position: 0.2em 60%;
+}
+
+.pai-page[data-pai-touches~="links"] :is(.pai-source, .pai-reading) {
+	--link-color: var(--pai-link);
+	--link-color-hover: var(--pai-link);
+	--link-external-color: var(--pai-link);
+	--link-external-color-hover: var(--pai-link);
+	--link-unresolved-color: var(--pai-link);
+}
+
+.pai-page[data-pai-touches~="links"] :is(.pai-reading a.internal-link, .pai-source .cm-underline) {
+	text-decoration: none;
+	background: var(--pai-link-line) 0 calc(100% + 0.325em) / 60em 1em no-repeat;
+	box-decoration-break: clone;
+}
+
+.pai-page[data-pai-touches~="links"] .pai-reading a.external-link {
+	text-decoration: none;
+	background-image: var(--pai-link-line), var(--pai-link-arrow);
+	background-position: 0 calc(100% + 0.325em), right 0.2em;
+	background-size: 60em 1em, 0.7em;
+	background-repeat: no-repeat;
+	background-clip: content-box, border-box;
+	box-decoration-break: clone;
+}
+
+.pai-page[data-pai-touches~="links"] .pai-source .external-link {
+	background-image: var(--pai-link-arrow);
+	background-size: 0.7em;
+}
+
+.pai-page[data-pai-touches~="headings"] .pai-reading > .markdown-preview-sizer > :is(.el-h1, .el-h2) > :is(h1, h2) {
+	width: fit-content;
+	max-width: 100%;
+}
+
+.pai-page[data-pai-touches~="headings"] .pai-reading > .markdown-preview-sizer > :is(.el-h1, .el-h2) > :is(h1, h2)::after {
+	content: "";
+	position: absolute;
+	left: -2px;
+	right: -6px;
+	bottom: calc(var(--pai-h-under) - 15px);
+	height: 16px;
+	background-color: color-mix(in srgb, var(--pai-heading-ink) 80%, transparent);
+	mask: var(--pai-underline) 0 0 / 100% 100% no-repeat;
+	pointer-events: none;
+}
+
+.pai-page[data-pai-touches~="dividers"] :is(.pai-source, .pai-reading) hr {
+	height: 16px;
+	border: none;
+	background-color: color-mix(in srgb, var(--pai-ink) 75%, transparent);
+	mask: var(--pai-divider) 0 0 / 100% 100% no-repeat;
+}
+
+.pai-page[data-pai-touches~="dividers"] .pai-reading > .markdown-preview-sizer hr {
+	top: calc(var(--pai-line) / 2 - 8px);
+}
+
+.pai-page[data-pai-touches~="quotes"] .pai-reading > .markdown-preview-sizer blockquote {
+	position: relative;
+	border-inline-start: none;
+}
+
+.pai-page[data-pai-touches~="quotes"] .pai-reading > .markdown-preview-sizer blockquote::before,
+.pai-page[data-pai-touches~="quotes"] .pai-source :is(.HyperMD-quote, .cm-blockquote-border)::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	/* Centered on the theme's original border position */
+	inset-inline-start: calc(var(--blockquote-border-thickness, 2px) / 2 - 6px);
+	width: 12px;
+	border: none;
+	background-color: color-mix(in srgb, var(--pai-ink) 75%, transparent);
+	mask: var(--pai-quote-tile) 0 0 / 12px var(--pai-line) repeat-y;
+	pointer-events: none;
+}
+
+.pai-page[data-pai-touches~="quotes"] .pai-reading > .markdown-preview-sizer blockquote::before {
+	mask: var(--pai-quote-line) 0 0 / 100% 100% no-repeat;
+}
+
+@supports (color: oklch(from red l c h)) {
+	.pai-page[data-pai-touches~="quotes"] .pai-reading > .markdown-preview-sizer blockquote::before,
+	.pai-page[data-pai-touches~="quotes"] .pai-source :is(.HyperMD-quote, .cm-blockquote-border)::before {
+		background-color: oklch(from var(--blockquote-border-color) clamp(var(--pai-accent-lo), l, var(--pai-accent-hi)) min(c, var(--pai-accent-chroma)) h);
+	}
+}
+
+.pai-page[data-pai-touches~="tables"] :is(.pai-source, .pai-reading) table {
+	--table-border-color: transparent;
+	--table-header-border-color: transparent;
+	--table-header-background: transparent;
+	--table-header-background-hover: transparent;
+	--table-row-background-hover: transparent;
+	--table-row-alt-background: transparent;
+	--table-header-color: var(--pai-heading-ink);
+	background: var(--pai-table-sketch, none) no-repeat 0 0 / 100% 100%;
+}
+
+.pai-page[data-pai-touches~="callouts"] :is(.pai-source, .pai-reading) .callout {
+	border: none;
+	border-radius: 0;
+	box-shadow: none;
+	mix-blend-mode: normal;
+	background: var(--pai-sketch, none) no-repeat 0 0 / 100% 100%;
+}
+
+/* Doubled class outranks theme rules that add separate callout title/content fills */
+.pai-page[data-pai-touches~="callouts"] :is(.pai-source, .pai-reading) .callout.callout > :is(.callout-title, .callout-content) {
+	background: none;
+}
+
+/* Settings modal uses quirks mode, where tables don't inherit font properties */
+.pai-page :is(.pai-source, .pai-reading) table {
+	color: inherit;
+	font-size: inherit;
+	font-weight: inherit;
+}
+
+/* Settings and welcome modals */
+
+.pai-sample {
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+	overflow: hidden;
+}
+
+.pai-sample > .pai-reading {
+	height: 360px;
+	overflow-y: auto;
+	padding: var(--size-4-4) var(--size-4-6);
+}
+
+.modal.pai-look-modal {
+	width: min(1100px, 94vw);
+	max-width: none;
+	height: min(820px, 90vh);
+	display: flex;
+	flex-direction: column;
+}
+
+.modal.pai-look-modal > .modal-content {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+}
+
+.pai-look {
+	flex: 1;
+	min-height: 0;
+	display: grid;
+	grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.2fr);
+	grid-template-rows: minmax(0, 1fr);
+	gap: var(--size-4-6);
+}
+
+.pai-look-controls {
+	min-height: 0;
+	overflow-y: auto;
+	scrollbar-gutter: stable;
+	padding: var(--size-4-4) var(--size-4-4) var(--size-4-4) 0;
+}
+
+.pai-look-controls > .setting-item:first-child {
+	padding-top: 0;
+	border-top: none;
+}
+
+.pai-look-preview {
+	min-height: 0;
+	display: flex;
+}
+
+.pai-look-preview > .pai-sample {
+	flex: 1;
+	display: flex;
+}
+
+.pai-look-preview > .pai-sample > .pai-reading {
+	flex: 1;
+	height: auto;
+}
+
+.pai-look-footer {
+	border-top: none;
+}
+
+@media (max-width: 700px) {
+	.pai-look {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto minmax(0, 1fr);
+	}
+
+	.pai-look-preview {
+		order: -1;
+	}
+
+	.pai-look-preview > .pai-sample > .pai-reading {
+		height: min(260px, 35vh);
+		flex: none;
+	}
+}
+
+.modal.pai-welcome {
+	width: min(640px, 94vw);
+}
+
+.pai-welcome .pai-sample > .pai-reading {
+	height: 300px;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.pai-rule-match {
+	color: var(--text-success);
+}

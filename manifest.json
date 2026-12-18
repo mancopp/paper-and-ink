@@ -1,0 +1,10 @@
+{
+	"id": "paper-and-ink",
+	"name": "Paper & Ink",
+	"version": "0.1.0",
+	"minAppVersion": "1.8.0",
+	"description": "Make selected notes look handwritten on real paper, in any color scheme.",
+	"author": "mancopp",
+	"authorUrl": "https://github.com/mancopp",
+	"isDesktopOnly": false
+}
