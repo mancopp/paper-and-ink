@@ -1,7 +1,7 @@
-import { debounce, PluginSettingTab, Setting, type App } from 'obsidian';
+import { debounce, PluginSettingTab, Setting, type App, type EventRef, type TFile } from 'obsidian';
 import { dailyNoteFormat, dailyNoteSource, type DailyNoteSource } from '../dailyNotes';
 import type PaperAndInkPlugin from '../main';
-import { matches, OVERRIDE_PROPERTY } from '../rules';
+import { isStyled, matches, override, OVERRIDE_PROPERTY } from '../rules';
 import type { Appearance, Rule } from '../settings';
 import { LINE_OPTIONS, LookModal, PAPER_OPTIONS } from './lookModal';
 import { FolderSuggest } from './suggest';
@@ -56,6 +56,8 @@ function settingGroup(el: HTMLElement, name?: string, desc?: string): HTMLElemen
 export class PaperAndInkSettingTab extends PluginSettingTab {
 	/** Typing in rule fields saves after a pause, because applying settings restyles every open note. */
 	private saveSoon = debounce(() => void this.plugin.saveSettings(), 600, true);
+	/** Waits for the open note's new property after its button is clicked. */
+	private pendingRef: EventRef | null = null;
 
 	constructor(
 		app: App,
@@ -71,7 +73,7 @@ export class PaperAndInkSettingTab extends PluginSettingTab {
 		const general = settingGroup(containerEl);
 		new Setting(general)
 			.setName('Paper look')
-			.setDesc('Turn off to show all notes as usual. Also available as a command.')
+			.setDesc('Turn off to show all notes as usual. Also available as the command "Turn the paper look on or off everywhere".')
 			.addToggle((t) => t.setValue(this.plugin.settings.enabled).onChange((v) => void this.plugin.setEnabled(v)));
 		new Setting(general).setName('Light or dark paper').addDropdown((d) =>
 			d
@@ -97,20 +99,34 @@ export class PaperAndInkSettingTab extends PluginSettingTab {
 		const list = settingGroup(
 			el,
 			'Notes on paper',
-			`A note gets the paper look when any rule matches it. A note property ${OVERRIDE_PROPERTY}: on or ${OVERRIDE_PROPERTY}: off overrides the rules.`,
+			'A note gets the paper look when any rule below matches it. Turning a single note on or off overrides the rules.',
 		);
 
 		const file = this.app.workspace.getActiveFile();
 		const note = file?.extension === 'md' ? this.plugin.noteInfo(file) : null;
+		const openNote = new Setting(list).setName('Open note');
+		const desc = createFragment();
 		if (file && note) {
-			const overridden = note.frontmatter && Object.keys(note.frontmatter).some((k) => k.toLowerCase() === OVERRIDE_PROPERTY);
-			const styled = this.plugin.isStyled(file);
-			new Setting(list)
-				.setName('Open note')
-				.setDesc(
-					`${file.basename} is ${styled ? 'on paper' : 'not on paper'}${overridden ? ', set by its property.' : '.'}`,
-				);
+			const own = override(note);
+			const styled = isStyled(note, settings.rules);
+			desc.appendText(`${file.basename} is ${styled ? 'on paper' : 'not on paper'}`);
+			if (own === undefined) {
+				desc.appendText(styled ? ' because a rule matches it.' : '.');
+			} else {
+				desc.appendText(', set by its ');
+				desc.createEl('code', { text: OVERRIDE_PROPERTY });
+				desc.appendText(' property.');
+			}
+			if (styled && !this.plugin.settings.enabled) desc.appendText(' The paper look is off everywhere, so it shows as usual.');
+			openNote.addButton((b) =>
+				b.setButtonText(styled ? 'Turn off for this note' : 'Turn on for this note').onClick(() => void this.toggleNote(file)),
+			);
+		} else {
+			desc.appendText('Open a note to turn the paper look on or off for just that note.');
 		}
+		desc.createEl('br');
+		desc.appendText('Also available as the command "Turn the paper look on or off for this note".');
+		openNote.setDesc(desc);
 
 		settings.rules.forEach((rule, i) => {
 			const row = new Setting(list);
@@ -146,6 +162,29 @@ export class PaperAndInkSettingTab extends PluginSettingTab {
 				void this.save();
 			}),
 		);
+	}
+
+	/** Flips the open note, then redraws once the metadata cache has read the new property. */
+	private async toggleNote(file: TFile): Promise<void> {
+		const { metadataCache } = this.app;
+		this.stopWaiting();
+		const ref = metadataCache.on('changed', (changed) => {
+			if (changed !== file) return;
+			this.stopWaiting();
+			this.display();
+		});
+		this.pendingRef = ref;
+		if (!(await this.plugin.toggleNote(file))) this.stopWaiting();
+	}
+
+	private stopWaiting(): void {
+		if (this.pendingRef) this.app.metadataCache.offref(this.pendingRef);
+		this.pendingRef = null;
+	}
+
+	override hide(): void {
+		this.stopWaiting();
+		super.hide();
 	}
 
 	/** Where the daily-note rule looks, since it follows another plugin's settings when one is on. */

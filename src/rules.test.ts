@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isStyled, matches, type NoteInfo } from './rules';
+import { isStyled, matches, toggledOverride, type NoteInfo } from './rules';
 import { DEFAULT_SETTINGS, parseSettings, type Rule } from './settings';
 import { DEFAULT_LOOK, SIZE, WEIGHT } from './styles/style';
 
@@ -65,6 +65,33 @@ describe('isStyled', () => {
 	it('ignores an empty override', () => {
 		expect(isStyled(note({ frontmatter: { 'paper-and-ink': '' } }), rules)).toBe(true);
 		expect(isStyled(note({ path: 'Other/x.md', frontmatter: { 'paper-and-ink': null } }), rules)).toBe(false);
+	});
+});
+
+describe('toggledOverride', () => {
+	const rules: Rule[] = [{ type: 'folder', folder: 'Journal' }];
+
+	it('turns on a note that no rule matches', () => {
+		expect(toggledOverride(note({ path: 'Other/x.md' }), rules)).toBe('on');
+	});
+
+	it('turns off a note that a rule matches', () => {
+		expect(toggledOverride(note(), rules)).toBe('off');
+	});
+
+	it('removes an override once the rules give the flipped result', () => {
+		expect(toggledOverride(note({ path: 'Other/x.md', frontmatter: { 'paper-and-ink': 'on' } }), rules)).toBeNull();
+		expect(toggledOverride(note({ frontmatter: { 'Paper-and-ink': false } }), rules)).toBeNull();
+	});
+
+	it('keeps an override when the rules agree with the current look', () => {
+		expect(toggledOverride(note({ frontmatter: { 'paper-and-ink': 'on' } }), rules)).toBe('off');
+		expect(toggledOverride(note({ path: 'Other/x.md', frontmatter: { 'paper-and-ink': 'off' } }), rules)).toBe('on');
+	});
+
+	it('judges the rules without the override property itself', () => {
+		const own: Rule[] = [{ type: 'property', property: 'paper-and-ink' }];
+		expect(toggledOverride(note({ frontmatter: { 'paper-and-ink': 'off' } }), own)).toBe('on');
 	});
 });
 

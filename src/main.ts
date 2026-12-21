@@ -5,7 +5,7 @@ import { FONT_STACK, FontRegistry } from './fonts/registry';
 import { editorGrid } from './grid/editor';
 import { ReadingGrid } from './grid/reading';
 import { PopoverStyler, type HoverLinkEvent } from './popovers';
-import { isStyled, type NoteInfo } from './rules';
+import { isStyled, OVERRIDE_PROPERTY, toggledOverride, type NoteInfo } from './rules';
 import { DEFAULT_SETTINGS, parseSettings, type Settings } from './settings';
 import { computeStyle, measureBaselineRatio, type ComputedStyle } from './styles/compute';
 import { styleWithLook, type Look } from './styles/style';
@@ -30,10 +30,21 @@ export default class PaperAndInkPlugin extends Plugin {
 	override async onload(): Promise<void> {
 		this.settings = parseSettings(await this.loadData());
 		this.registerEditorExtension(this.gridPlugin);
+		// The id stays 'toggle' so existing hotkeys keep working after the rename.
 		this.addCommand({
 			id: 'toggle',
-			name: 'Turn the paper look on or off',
+			name: 'Turn the paper look on or off everywhere',
 			callback: () => void this.setEnabled(!this.settings.enabled),
+		});
+		this.addCommand({
+			id: 'toggle-note',
+			name: 'Turn the paper look on or off for this note',
+			checkCallback: (checking) => {
+				const file = this.app.workspace.getActiveFile();
+				if (file?.extension !== 'md') return false;
+				if (!checking) void this.toggleNote(file);
+				return true;
+			},
 		});
 		this.addSettingTab(new PaperAndInkSettingTab(this.app, this));
 		this.app.workspace.onLayoutReady(() => void this.start());
@@ -86,6 +97,34 @@ export default class PaperAndInkPlugin extends Plugin {
 		if (!enabled) this.popovers.clear();
 		this.refreshViews();
 		new Notice(enabled ? 'The paper look is on.' : 'The paper look is off.');
+	}
+
+	/**
+	 * Flips one note's look by writing, or removing, its override property.
+	 * Decides from the frontmatter being written, not the cache, so quick repeats each flip the note.
+	 * Returns false when the note couldn't be changed.
+	 */
+	async toggleNote(file: TFile): Promise<boolean> {
+		let styled = false;
+		try {
+			await this.app.fileManager.processFrontMatter(file, (frontmatter: Record<string, unknown>) => {
+				const note = { ...this.noteInfo(file), frontmatter: { ...frontmatter } };
+				styled = !isStyled(note, this.settings.rules);
+				const value = toggledOverride(note, this.settings.rules);
+				for (const key of Object.keys(frontmatter)) {
+					if (key.toLowerCase() === OVERRIDE_PROPERTY) delete frontmatter[key];
+				}
+				if (value) frontmatter[OVERRIDE_PROPERTY] = value;
+			});
+		} catch (error) {
+			console.error('Paper and Ink: could not change the note properties', error);
+			new Notice(`Couldn't change ${file.basename}. Check that its properties are valid.`);
+			return false;
+		}
+		const message = styled ? `${file.basename} is on paper.` : `${file.basename} is no longer on paper.`;
+		const hint = styled && !this.settings.enabled ? ' Turn the paper look on everywhere to see it.' : '';
+		new Notice(message + hint);
+		return true;
 	}
 
 	private async start(): Promise<void> {

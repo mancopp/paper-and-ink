@@ -67,9 +67,30 @@ export function matches(rule: Rule, note: NoteInfo): boolean {
 	}
 }
 
+/** The note's own on/off choice, or undefined when it leaves the decision to the rules. */
+export function override(note: NoteInfo): boolean | undefined {
+	const value = property(note.frontmatter, OVERRIDE_PROPERTY);
+	if (typeof value === 'boolean') return value;
+	if (typeof value === 'string' && value.trim()) return !OFF_VALUES.has(value.trim().toLowerCase());
+	return undefined;
+}
+
+export const matchesRules = (note: NoteInfo, rules: readonly Rule[]) => rules.some((rule) => matches(rule, note));
+
 export function isStyled(note: NoteInfo, rules: readonly Rule[]): boolean {
-	const override = property(note.frontmatter, OVERRIDE_PROPERTY);
-	if (typeof override === 'boolean') return override;
-	if (typeof override === 'string' && override.trim()) return !OFF_VALUES.has(override.trim().toLowerCase());
-	return rules.some((rule) => matches(rule, note));
+	return override(note) ?? matchesRules(note, rules);
+}
+
+/**
+ * The override value that flips a note's look: 'on' or 'off', or null to remove the
+ * property when the rules alone already give the flipped result.
+ */
+export function toggledOverride(note: NoteInfo, rules: readonly Rule[]): 'on' | 'off' | null {
+	const target = !isStyled(note, rules);
+	// Judge the rules without the override, since a property rule could match the override itself.
+	const frontmatter = Object.fromEntries(
+		Object.entries(note.frontmatter ?? {}).filter(([key]) => key.toLowerCase() !== OVERRIDE_PROPERTY),
+	);
+	if (target === matchesRules({ ...note, frontmatter }, rules)) return null;
+	return target ? 'on' : 'off';
 }

@@ -63,7 +63,8 @@ All settings are stored in `.obsidian/plugins/paper-and-ink/data.json` and can a
 - `folder` includes subfolders. `tag` includes nested tags (`sketch` matches `#sketch/ideas`) in both properties and note text. A `property` rule without `value` matches any note that has that property set. `file-name` supports `*` and `?`, matching against the full path when the pattern contains `/`. All matching is case-insensitive.
 - Daily notes read settings from Periodic Notes when its daily notes are enabled, otherwise from the core Daily notes plugin, otherwise from `dailyNotes`.
 - A note property `paper-and-ink: on` or `paper-and-ink: off` overrides all rules.
-- The command **Turn the paper look on or off** toggles styling globally (`enabled`).
+- The command **Turn the paper look on or off for this note** flips the open note by setting that property, or removing it when the rules alone already give the result.
+- The command **Turn the paper look on or off everywhere** toggles styling globally (`enabled`).
 
 ### Look
 
