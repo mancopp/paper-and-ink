@@ -12,3 +12,7 @@ dev-vault/.obsidian/plugins/
 dev-vault/.obsidian/workspace*.json
 dev-vault/.obsidian/graph.json
 dev-vault/.trash/
+
+# Local install into a real vault (pnpm vault)
+.vault-path
+.vault-backup/

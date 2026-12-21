@@ -7,6 +7,7 @@ export default defineConfig(
 		'node_modules',
 		'dist',
 		'dev-vault',
+		'.vault-backup',
 		'main.js',
 		'esbuild.config.mjs',
 		'eslint.config.mjs',

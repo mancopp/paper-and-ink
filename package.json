@@ -11,7 +11,8 @@
 		"lint": "eslint .",
 		"version": "node version-bump.mjs && git add manifest.json versions.json",
 		"fonts": "node scripts/fetch-fonts.mjs",
-		"test": "vitest run"
+		"test": "vitest run",
+		"vault": "node scripts/install-vault.mjs"
 	},
 	"license": "MIT",
 	"packageManager": "pnpm@10.18.3",
