@@ -504,8 +504,7 @@ body.theme-dark .pai-page:not([data-pai-mode]),
 	--pai-mark-ink: var(--pai-mark-color);
 }
 
-/* Checks the math too: early WebKit versions parse relative colors but may reject it, which would hide the icons */
-@supports (color: oklch(from red clamp(0, l, 1) min(c, 0.1) h)) {
+@supports (color: oklch(from red l c h)) {
 	.pai-page :is(li, .cm-line)[data-task] {
 		--pai-mark-ink: oklch(from var(--pai-mark-color) clamp(var(--pai-accent-lo), l, var(--pai-accent-hi)) min(c, var(--pai-accent-chroma)) h);
 	}
@@ -670,11 +669,11 @@ body.theme-dark .pai-page:not([data-pai-mode]),
 }
 
 /* Many themes also cross out canceled tasks themselves (the id outranks them, as above) */
-.pai-page[data-pai-touches~="strikes"] :is(.pai-reading li, .pai-source .cm-line)[data-task="-"]:not(#pai) {
+.pai-page[data-pai-touches~="strikes"] :is(li, .cm-line)[data-task="-"]:not(#pai) {
 	text-decoration: none;
 }
 
-.pai-page[data-pai-touches~="strikes"] :is(.pai-reading :is(del, s, .pai-done), .pai-source .cm-strikethrough),
+.pai-page[data-pai-touches~="strikes"] :is(.pai-reading :is(del, s), .pai-source .cm-strikethrough, .pai-done),
 .pai-page[data-pai-touches~="strikes"] .pai-source .HyperMD-task-line:is([data-task="x"], [data-task="X"], [data-task="-"]) > [class*="cm-list-"] {
 	margin-inline: -0.15em;
 	padding-inline: 0.15em;

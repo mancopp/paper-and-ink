@@ -3,7 +3,7 @@ const NOT_TEXT = 'input, ul, ol, p, div, blockquote, pre, table, .list-bullet, .
 // Other checked statuses, such as [/] or [?], are still open.
 const DONE_TASK = 'li.task-list-item:is([data-task="x"], [data-task="X"], [data-task="-"])';
 
-// Wrap bare text nodes inside done reading-view tasks so CSS can draw a strike behind them.
+// Wrap bare text nodes inside done rendered tasks (reading view, and embeds in the editor) so CSS can draw a strike behind them.
 function wrapText(parent: HTMLElement): void {
 	let run: ChildNode[] = [];
 	const flush = () => {

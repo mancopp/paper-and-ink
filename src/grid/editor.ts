@@ -1,6 +1,7 @@
 import type { Text } from '@codemirror/state';
 import { ViewPlugin, type EditorView, type PluginValue, type ViewUpdate } from '@codemirror/view';
 import { clearSketches, drawSketch, measureSketches, touchesFor, type Sketch } from '../sketch/sketches';
+import { unwrapDoneTasks, wrapDoneTasks } from '../sketch/strikes';
 import type { GridMetrics } from '../styles/compute';
 import { contentLeft, contentTop, currentPad, pageHeight, padFor, rulePosition, setGridPosition, setPad, watchLayout, type GridPosition } from './blocks';
 
@@ -35,11 +36,18 @@ export function editorGrid(metrics: () => GridMetrics | null) {
 			private host: HTMLElement | null = null;
 			private fmEnd: number;
 			private unwatchLayout: () => void;
+			private rendered: MutationObserver;
 
 			constructor(private view: EditorView) {
 				this.fmEnd = frontmatterEnd(view.state.doc);
 				view.contentDOM.addEventListener('load', this.schedule, true);
 				this.unwatchLayout = watchLayout(view.scrollDOM, view.contentDOM, this.schedule);
+				// Embeds and queries can change their tasks without changing the document or their height.
+				const win = view.dom.win as Window & { MutationObserver: typeof MutationObserver };
+				this.rendered = new win.MutationObserver((records) => {
+					if (records.some((r) => r.target.instanceOf(HTMLElement) && r.target.closest('[contenteditable="false"]'))) this.schedule();
+				});
+				this.rendered.observe(view.contentDOM, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-task'] });
 				this.schedule();
 			}
 
@@ -55,6 +63,7 @@ export function editorGrid(metrics: () => GridMetrics | null) {
 			destroy(): void {
 				this.view.contentDOM.removeEventListener('load', this.schedule, true);
 				this.unwatchLayout();
+				this.rendered.disconnect();
 				this.clear();
 			}
 
@@ -121,6 +130,7 @@ export function editorGrid(metrics: () => GridMetrics | null) {
 				}
 				for (const el of this.padded) if (!el.isConnected) this.padded.delete(el);
 				for (const sketch of m.sketches) drawSketch(sketch);
+				wrapDoneTasks(this.view.contentDOM);
 				if (this.host) setGridPosition(this.host, m.position);
 				if (changed) this.view.requestMeasure();
 			}
@@ -129,6 +139,7 @@ export function editorGrid(metrics: () => GridMetrics | null) {
 				for (const el of this.padded) setPad(el, 0);
 				this.padded.clear();
 				clearSketches(this.view.contentDOM);
+				unwrapDoneTasks(this.view.contentDOM);
 				if (this.host) setGridPosition(this.host, null);
 				this.host = null;
 			}
