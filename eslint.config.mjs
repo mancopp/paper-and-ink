@@ -11,6 +11,7 @@ export default defineConfig(
 		'main.js',
 		'esbuild.config.mjs',
 		'eslint.config.mjs',
+		'vitest.config.mjs',
 		'version-bump.mjs',
 		'scripts',
 		'package.json',

@@ -9,8 +9,9 @@ export const LINE_OPTIONS: Record<LineKind, string> = { blank: 'Blank', ruled: '
 const PEN_OPTIONS: Record<PenWeight, string> = { thin: 'Thin', bold: 'Bold', 'extra-bold': 'Extra bold' };
 const CHECKBOX_OPTIONS: Record<CheckboxShape, string> = { square: 'Square with a tick', circle: 'Circle with a dot' };
 const TOUCH_FIELDS: { key: Exclude<Touch, 'checkboxes'>; name: string; desc?: string }[] = [
+	{ key: 'icons', name: 'Task icons', desc: 'For tasks like [/], [>] and [!]. Turn off to use the icons from your theme.' },
 	{ key: 'highlights', name: 'Highlights', desc: 'A marker stroke instead of a flat background.' },
-	{ key: 'strikes', name: 'Crossed-out text', desc: 'A pen stroke through done tasks and struck text.' },
+	{ key: 'strikes', name: 'Crossed-out text', desc: 'A pen stroke through done and canceled tasks, and struck text.' },
 	{ key: 'links', name: 'Links', desc: 'Blue pen with a hand-drawn underline.' },
 	{ key: 'headings', name: 'Heading underlines', desc: 'Under the two largest headings, in reading view.' },
 	{ key: 'dividers', name: 'Dividers' },

@@ -33,7 +33,7 @@ export class ReadingGrid {
 		this.mutationObserver = new win.MutationObserver((records) => {
 			if (records.some((r) => r.target === sizer || isTask(r.target))) this.sync();
 		});
-		this.mutationObserver.observe(sizer, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+		this.mutationObserver.observe(sizer, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'data-task'] });
 		this.unwatchLayout = watchLayout(scroller, sizer, () => this.sync());
 		scroller.addEventListener('scroll', this.onScroll, { passive: true });
 		this.sync();

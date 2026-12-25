@@ -52,7 +52,7 @@ All settings are stored in `.obsidian/plugins/paper-and-ink/data.json` and can a
 		"lines": "dotted",
 		"pen": "bold",
 		"checkbox": "circle",
-		"touches": { "checkboxes": true, "highlights": true, "strikes": true, "links": true, "headings": true, "dividers": true, "quotes": true, "tables": true, "callouts": true }
+		"touches": { "checkboxes": true, "icons": true, "highlights": true, "strikes": true, "links": true, "headings": true, "dividers": true, "quotes": true, "tables": true, "callouts": true }
 	}
 }
 ```
@@ -68,7 +68,7 @@ All settings are stored in `.obsidian/plugins/paper-and-ink/data.json` and can a
 
 ### Look
 
-Paper with a black fineliner in Playpen Sans (bundled with Latin, Latin Extended, and Cyrillic character sets for offline use; this brings `main.js` to ~918 KB). Every paper color has a light and a dark version; `appearance` follows Obsidian's theme (`theme`) or locks to `light` or `dark`.
+Paper with a black fineliner in Playpen Sans (bundled with Latin, Latin Extended, and Cyrillic character sets for offline use; this brings `main.js` to ~937 KB). Every paper color has a light and a dark version; `appearance` follows Obsidian's theme (`theme`) or locks to `light` or `dark`.
 
 - `size`: text size in pixels (`14` to `32`); line spacing scales with it.
 - `weight`: text thickness (`200` to `600`). Bold text is 200 heavier and headings 250 heavier (capped at 800).
@@ -76,13 +76,30 @@ Paper with a black fineliner in Playpen Sans (bundled with Latin, Latin Extended
 - `lines`: `blank`, `ruled`, `dotted`, or `grid`.
 - `pen`: `thin`, `bold`, or `extra-bold` stroke widths for hand-drawn lines (strikethroughs, link and heading underlines, dividers, quote lines, table borders, and callout boxes).
 - `checkbox`: `circle` (with a dot) or `square` (with a tick) when hand-drawn checkboxes are enabled.
-- `touches`: toggles hand-drawn checkboxes, highlighter strokes, strikethroughs for struck text and completed tasks, blue-pen links with hand-drawn underlines, heading underlines (reading view), dividers, blockquote lines, table borders, and callout boxes.
+- `touches`: toggles hand-drawn checkboxes, task icons, highlighter strokes, strikethroughs for struck text and done or canceled tasks, blue-pen links with hand-drawn underlines, heading underlines (reading view), dividers, blockquote lines, table borders, and callout boxes.
+
+### Task icons
+
+Besides `[ ]` and `[x]`, these characters get a hand-drawn icon. They are the ones Minimal, Things, and most other themes use:
+
+| | | | |
+|---|---|---|---|
+| `[/]` incomplete | `[-]` canceled | `[>]` forwarded | `[<]` scheduled |
+| `[?]` question | `[!]` important | `[*]` star | `["]` quote |
+| `[l]` location | `[b]` bookmark | `[i]` information | `[S]` savings |
+| `[I]` idea | `[p]` pros | `[c]` cons | `[f]` fire |
+| `[k]` key | `[w]` win | `[u]` up | `[d]` down |
+
+- Colors follow your theme, adjusted to stay readable on the paper.
+- Any other character keeps the icon from your theme.
+- If your theme gives some of these characters another meaning (ITS Theme swaps `[i]` and `[I]`, for example), turn off **Hand-drawn task icons** to use the theme's icons.
 
 ## Credits & licenses
 
 - **Paper and Ink:** [MIT License](LICENSE).
 - **Playpen Sans:** Copyright 2023 The Playpen Sans Project Authors ([TypeTogether/Playpen-Sans](https://github.com/TypeTogether/Playpen-Sans)), licensed under the [SIL Open Font License 1.1](fonts/LICENSES/playpen-sans-OFL.txt). Bundled in `main.js` (weights 200-800; Latin, Latin Extended, and Cyrillic subsets).
 - **roughjs:** Copyright (c) 2019 Preet Shihn ([rough-stuff/rough](https://github.com/rough-stuff/rough)), licensed under the MIT License.
+- **sketchyicons:** Copyright (c) 2026 Julien Montagne ([Fantomiald/sketchyicons](https://github.com/Fantomiald/sketchyicons)), licensed under the MIT License. The task icons are derived from [Lucide](https://lucide.dev) (ISC License) and [Feather](https://feathericons.com) (MIT License).
 - Hand-drawn stroke weights and roughness are inspired by [Excalidraw](https://github.com/excalidraw/excalidraw).
 
 ## Development & contributing
@@ -104,5 +121,5 @@ pnpm dev        # watch build into dev-vault/, installs Hot Reload on first run
 | `pnpm build` | Type check and clean production build into `dist/` |
 | `pnpm lint` | ESLint with `eslint-plugin-obsidianmd` |
 | `pnpm typecheck` | TypeScript check only |
-| `pnpm test` | Unit tests for rules, colors, and contrast |
+| `pnpm test` | Unit tests for rules, colors, contrast, and task icons |
 | `pnpm fonts` | Re-download and subset Playpen Sans from Google Fonts |

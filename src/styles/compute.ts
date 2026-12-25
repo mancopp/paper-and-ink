@@ -1,5 +1,6 @@
 import { ACCENT_CHROMA, accentRange, withAlpha } from './color';
 import { checkboxImage } from '../sketch/checkbox';
+import { iconVars } from '../sketch/icons';
 import { divider, externalArrow, highlight, penLine, quoteLine, quoteTile, underline } from '../sketch/shapes';
 import { edge, texture } from './textures';
 import { TOUCHES, type CheckboxShape, type Palette, type PaperStyle } from './types';
@@ -35,16 +36,15 @@ const CODE_SCALE = 0.82;
 const HIGHLIGHTER = { light: 'rgba(255, 210, 0, 0.42)', dark: 'rgba(255, 200, 40, 0.28)' } as const;
 
 const checkboxes = new Map<CheckboxShape, Record<string, string>>();
-// Three alternating variants cached per shape; masks inherit color from CSS.
+// Three alternating variants and the status icons, cached per shape; masks inherit color from CSS.
 function checkboxVars(shape: CheckboxShape): Record<string, string> {
 	let vars = checkboxes.get(shape);
 	if (!vars) {
-		vars = Object.fromEntries(
-			[0, 1, 2].flatMap((v) => [
-				[`--pai-box-${v + 1}`, checkboxImage(shape, v, false)],
-				[`--pai-box-checked-${v + 1}`, checkboxImage(shape, v, true)],
-			]),
-		);
+		vars = iconVars(shape);
+		for (const v of [0, 1, 2]) {
+			vars[`--pai-box-${v + 1}`] = checkboxImage(shape, v, false);
+			vars[`--pai-box-checked-${v + 1}`] = checkboxImage(shape, v, true);
+		}
 		checkboxes.set(shape, vars);
 	}
 	return vars;

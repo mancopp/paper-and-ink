@@ -9,6 +9,7 @@ Call with Ania at 10:30, then ==finish the plan==. **Bold** and *italic* side by
 
 - [ ] Buy milk, bread and coffee
 - [x] Send the invoice
+- [!] Renew the passport
 - Zażółć gęślą jaźń · Съешь ещё этих булок
 
 > [!tip] Remember

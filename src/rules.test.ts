@@ -120,5 +120,7 @@ describe('parseSettings', () => {
 		expect(look.checkbox).toBe('square');
 		expect(look.touches.links).toBe(false);
 		expect(look.touches.tables).toBe(true);
+		// Settings saved before a touch existed get its default.
+		expect(look.touches.icons).toBe(true);
 	});
 });

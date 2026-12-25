@@ -1,6 +1,9 @@
 const NOT_TEXT = 'input, ul, ol, p, div, blockquote, pre, table, .list-bullet, .list-collapse-indicator, .pai-done';
 
-// Wrap bare text nodes inside checked reading-view tasks so CSS can draw a strike behind them.
+// Other checked statuses, such as [/] or [?], are still open.
+const DONE_TASK = 'li.task-list-item:is([data-task="x"], [data-task="X"], [data-task="-"])';
+
+// Wrap bare text nodes inside done reading-view tasks so CSS can draw a strike behind them.
 function wrapText(parent: HTMLElement): void {
 	let run: ChildNode[] = [];
 	const flush = () => {
@@ -22,9 +25,9 @@ function wrapText(parent: HTMLElement): void {
 
 export function wrapDoneTasks(root: HTMLElement): void {
 	for (const span of Array.from(root.querySelectorAll('.pai-done'))) {
-		if (!span.closest('li.task-list-item.is-checked')) span.replaceWith(...Array.from(span.childNodes));
+		if (!span.closest('li.task-list-item')?.matches(DONE_TASK)) span.replaceWith(...Array.from(span.childNodes));
 	}
-	for (const task of Array.from(root.querySelectorAll<HTMLElement>('li.task-list-item.is-checked'))) {
+	for (const task of Array.from(root.querySelectorAll<HTMLElement>(DONE_TASK))) {
 		if (task.querySelector(':scope > .pai-done, :scope > p > .pai-done')) continue;
 		wrapText(task);
 		for (const paragraph of Array.from(task.querySelectorAll<HTMLElement>(':scope > p'))) wrapText(paragraph);

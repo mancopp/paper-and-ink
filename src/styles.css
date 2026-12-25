@@ -476,41 +476,185 @@ body.theme-dark .pai-page:not([data-pai-mode]),
 	margin-block: calc(var(--checkbox-size) / -2);
 }
 
+/* Alternate three boxes so a list doesn't look stamped */
+.pai-page,
+.pai-page :is(li, .cm-line) {
+	--pai-box: var(--pai-box-1);
+	--pai-box-checked: var(--pai-box-checked-1);
+}
+
+.pai-page :is(li, .cm-line):nth-child(3n + 2) {
+	--pai-box: var(--pai-box-2);
+	--pai-box-checked: var(--pai-box-checked-2);
+}
+
+.pai-page :is(li, .cm-line):nth-child(3n) {
+	--pai-box: var(--pai-box-3);
+	--pai-box-checked: var(--pai-box-checked-3);
+}
+
+.pai-page :is(.pai-source, .pai-reading) input.task-list-item-checkbox:checked {
+	--pai-box: var(--pai-box-checked);
+}
+
+/* Task statuses beyond done, with the characters and colors most themes share. Reset first: list items nest. */
+.pai-page :is(li, .cm-line)[data-task] {
+	--pai-mark: initial;
+	--pai-mark-color: initial;
+	--pai-mark-ink: var(--pai-mark-color);
+}
+
+/* Checks the math too: early WebKit versions parse relative colors but may reject it, which would hide the icons */
+@supports (color: oklch(from red clamp(0, l, 1) min(c, 0.1) h)) {
+	.pai-page :is(li, .cm-line)[data-task] {
+		--pai-mark-ink: oklch(from var(--pai-mark-color) clamp(var(--pai-accent-lo), l, var(--pai-accent-hi)) min(c, var(--pai-accent-chroma)) h);
+	}
+}
+
+.pai-page :is(li, .cm-line)[data-task="/"] {
+	--pai-mark: var(--pai-icon-incomplete);
+}
+
+.pai-page :is(li, .cm-line)[data-task="-"] {
+	--pai-mark: var(--pai-icon-canceled);
+	--pai-mark-ink: var(--text-muted);
+}
+
+.pai-page :is(li, .cm-line)[data-task=">"] {
+	--pai-mark: var(--pai-icon-forwarded);
+	--pai-mark-ink: var(--text-muted);
+}
+
+.pai-page :is(li, .cm-line)[data-task="<"] {
+	--pai-mark: var(--pai-icon-scheduled);
+	--pai-mark-ink: var(--text-muted);
+}
+
+.pai-page :is(li, .cm-line)[data-task="?"] {
+	--pai-mark: var(--pai-icon-question);
+	--pai-mark-color: var(--color-yellow);
+}
+
+.pai-page :is(li, .cm-line)[data-task="!"] {
+	--pai-mark: var(--pai-icon-important);
+	--pai-mark-color: var(--color-orange);
+}
+
+.pai-page :is(li, .cm-line)[data-task="*"] {
+	--pai-mark: var(--pai-icon-star);
+	--pai-mark-color: var(--color-yellow);
+}
+
+.pai-page :is(li, .cm-line):is([data-task="\""], [data-task="“"]) {
+	--pai-mark: var(--pai-icon-quote);
+	--pai-mark-color: var(--color-cyan);
+}
+
+.pai-page :is(li, .cm-line)[data-task="l"] {
+	--pai-mark: var(--pai-icon-location);
+	--pai-mark-color: var(--color-red);
+}
+
+.pai-page :is(li, .cm-line)[data-task="b"] {
+	--pai-mark: var(--pai-icon-bookmark);
+	--pai-mark-color: var(--color-orange);
+}
+
+.pai-page :is(li, .cm-line)[data-task="i"] {
+	--pai-mark: var(--pai-icon-info);
+	--pai-mark-color: var(--color-blue);
+}
+
+.pai-page :is(li, .cm-line)[data-task="S"] {
+	--pai-mark: var(--pai-icon-savings);
+	--pai-mark-color: var(--color-green);
+}
+
+.pai-page :is(li, .cm-line)[data-task="I"] {
+	--pai-mark: var(--pai-icon-idea);
+	--pai-mark-color: var(--color-yellow);
+}
+
+.pai-page :is(li, .cm-line)[data-task="p"] {
+	--pai-mark: var(--pai-icon-pros);
+	--pai-mark-color: var(--color-green);
+}
+
+.pai-page :is(li, .cm-line)[data-task="c"] {
+	--pai-mark: var(--pai-icon-cons);
+	--pai-mark-color: var(--color-orange);
+}
+
+.pai-page :is(li, .cm-line)[data-task="f"] {
+	--pai-mark: var(--pai-icon-fire);
+	--pai-mark-color: var(--color-red);
+}
+
+.pai-page :is(li, .cm-line)[data-task="k"] {
+	--pai-mark: var(--pai-icon-key);
+	--pai-mark-color: var(--color-yellow);
+}
+
+.pai-page :is(li, .cm-line)[data-task="w"] {
+	--pai-mark: var(--pai-icon-win);
+	--pai-mark-color: var(--color-purple);
+}
+
+.pai-page :is(li, .cm-line)[data-task="u"] {
+	--pai-mark: var(--pai-icon-up);
+	--pai-mark-color: var(--color-green);
+}
+
+.pai-page :is(li, .cm-line)[data-task="d"] {
+	--pai-mark: var(--pai-icon-down);
+	--pai-mark-color: var(--color-red);
+}
+
+/* Icons from the theme fill the whole box; bring them closer to the size of the hand-drawn ones */
 .pai-page[data-pai-touches~="checkboxes"] :is(.pai-source, .pai-reading) input.task-list-item-checkbox {
+	scale: 0.8;
+}
+
+/*
+ * First the plain boxes, then the status icons. Any other character keeps the icon from the theme.
+ * Themes style these with long selectors, so the id in :not() is there only to outrank them.
+ */
+.pai-page[data-pai-touches~="checkboxes"]
+	:is(.pai-source, .pai-reading)
+	input.task-list-item-checkbox:not(
+		#pai,
+		:is(li, .cm-line)[data-task]:not([data-task=" "], [data-task=""], [data-task="x"], [data-task="X"]) > *,
+		:is(li, .cm-line)[data-task]:not([data-task=" "], [data-task=""], [data-task="x"], [data-task="X"]) > :is(p, .task-list-label) > *
+	),
+.pai-page[data-pai-touches~="icons"]
+	:is(.pai-source, .pai-reading)
+	:is(
+		:is(li, .cm-line):is(
+			[data-task="/"], [data-task="-"], [data-task=">"], [data-task="<"], [data-task="?"], [data-task="!"], [data-task="*"], [data-task="\""], [data-task="“"],
+			[data-task="l"], [data-task="b"], [data-task="i"], [data-task="S"], [data-task="I"], [data-task="p"],
+			[data-task="c"], [data-task="f"], [data-task="k"], [data-task="w"], [data-task="u"], [data-task="d"]
+		),
+		:is(li, .cm-line):is(
+			[data-task="/"], [data-task="-"], [data-task=">"], [data-task="<"], [data-task="?"], [data-task="!"], [data-task="*"], [data-task="\""], [data-task="“"],
+			[data-task="l"], [data-task="b"], [data-task="i"], [data-task="S"], [data-task="I"], [data-task="p"],
+			[data-task="c"], [data-task="f"], [data-task="k"], [data-task="w"], [data-task="u"], [data-task="d"]
+		) > :is(p, .task-list-label)
+	)
+	> input.task-list-item-checkbox:not(#pai) {
 	appearance: none;
 	border: none;
 	border-radius: 0;
 	box-shadow: none;
-	background-color: var(--pai-ink);
-	mask: var(--pai-box-1) center / contain no-repeat;
-}
+	transform: none;
+	scale: none;
+	filter: none;
+	background: var(--pai-mark-ink, var(--pai-ink));
+	mask: var(--pai-mark, var(--pai-box)) center / contain no-repeat;
 
-.pai-page[data-pai-touches~="checkboxes"] :is(.pai-source, .pai-reading) input.task-list-item-checkbox:checked {
-	mask-image: var(--pai-box-checked-1);
-}
-
-.pai-page[data-pai-touches~="checkboxes"] :is(.pai-source, .pai-reading) input.task-list-item-checkbox:checked::after {
-	display: none;
-}
-
-.pai-page[data-pai-touches~="checkboxes"] :is(.pai-source .cm-line:nth-child(3n + 2), .pai-reading li:nth-child(3n + 2) > *) input.task-list-item-checkbox,
-.pai-page[data-pai-touches~="checkboxes"] .pai-reading li:nth-child(3n + 2) > input.task-list-item-checkbox {
-	mask-image: var(--pai-box-2);
-}
-
-.pai-page[data-pai-touches~="checkboxes"] :is(.pai-source .cm-line:nth-child(3n + 2), .pai-reading li:nth-child(3n + 2) > *) input.task-list-item-checkbox:checked,
-.pai-page[data-pai-touches~="checkboxes"] .pai-reading li:nth-child(3n + 2) > input.task-list-item-checkbox:checked {
-	mask-image: var(--pai-box-checked-2);
-}
-
-.pai-page[data-pai-touches~="checkboxes"] :is(.pai-source .cm-line:nth-child(3n), .pai-reading li:nth-child(3n) > *) input.task-list-item-checkbox,
-.pai-page[data-pai-touches~="checkboxes"] .pai-reading li:nth-child(3n) > input.task-list-item-checkbox {
-	mask-image: var(--pai-box-3);
-}
-
-.pai-page[data-pai-touches~="checkboxes"] :is(.pai-source .cm-line:nth-child(3n), .pai-reading li:nth-child(3n) > *) input.task-list-item-checkbox:checked,
-.pai-page[data-pai-touches~="checkboxes"] .pai-reading li:nth-child(3n) > input.task-list-item-checkbox:checked {
-	mask-image: var(--pai-box-checked-3);
+	&::before,
+	&::after {
+		display: none;
+	}
 }
 
 .pai-page[data-pai-touches~="highlights"] :is(.pai-reading mark, .pai-source .cm-highlight) {
@@ -525,8 +669,13 @@ body.theme-dark .pai-page:not([data-pai-mode]),
 	--checklist-done-decoration: none;
 }
 
+/* Many themes also cross out canceled tasks themselves (the id outranks them, as above) */
+.pai-page[data-pai-touches~="strikes"] :is(.pai-reading li, .pai-source .cm-line)[data-task="-"]:not(#pai) {
+	text-decoration: none;
+}
+
 .pai-page[data-pai-touches~="strikes"] :is(.pai-reading :is(del, s, .pai-done), .pai-source .cm-strikethrough),
-.pai-page[data-pai-touches~="strikes"] .pai-source .HyperMD-task-line[data-task]:not([data-task=" "]) > [class*="cm-list-"] {
+.pai-page[data-pai-touches~="strikes"] .pai-source .HyperMD-task-line:is([data-task="x"], [data-task="X"], [data-task="-"]) > [class*="cm-list-"] {
 	margin-inline: -0.15em;
 	padding-inline: 0.15em;
 	text-decoration: none;
@@ -534,8 +683,8 @@ body.theme-dark .pai-page:not([data-pai-mode]),
 	box-decoration-break: clone;
 }
 
-.pai-page[data-pai-touches~="strikes"] .pai-source .HyperMD-task-line[data-task]:not([data-task=" "]) > .task-list-label + [class*="cm-list-"],
-.pai-page[data-pai-touches~="strikes"] .pai-source .HyperMD-task-line[data-task]:not([data-task=" "]) > .task-list-label + .cm-widgetBuffer + [class*="cm-list-"] {
+.pai-page[data-pai-touches~="strikes"] .pai-source .HyperMD-task-line:is([data-task="x"], [data-task="X"], [data-task="-"]) > .task-list-label + [class*="cm-list-"],
+.pai-page[data-pai-touches~="strikes"] .pai-source .HyperMD-task-line:is([data-task="x"], [data-task="X"], [data-task="-"]) > .task-list-label + .cm-widgetBuffer + [class*="cm-list-"] {
 	background-position: 0.2em 60%;
 }
 

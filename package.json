@@ -35,6 +35,7 @@
 		]
 	},
 	"dependencies": {
+		"@sketchyicons/data": "0.5.0",
 		"roughjs": "4.6.6"
 	}
 }
